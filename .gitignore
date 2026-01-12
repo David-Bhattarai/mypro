@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+instance/
+chatbot_model.h5
+words.pkl
+classes.pkl
+*.pyc

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M-CARE Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="sidebar">
+        <h2>M-CARE</h2>
+        <ul>
+            <li><a href="{{ url_for('auth.dashboard') }}" class="active"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li><a href="{{ url_for('features.profile') }}"><i class="fas fa-user-circle"></i> User Profile</a></li>
+            <li><a href="{{ url_for('features.chatbot') }}"><i class="fas fa-robot"></i> AI Chatbot</a></li>
+            <li><a href="#"><i class="fas fa-smile-beam"></i> Emotion Detection</a></li>
+            <li><a href="#"><i class="fas fa-heartbeat"></i> Stress Monitoring</a></li>
+            <li><a href="#"><i class="fas fa-gamepad"></i> Relief Games</a></li>
+            <li><a href="#"><i class="fas fa-music"></i> Music Therapy</a></li>
+            <li><a href="#"><i class="fas fa-user-md"></i> Consultation</a></li>
+            <li><a href="#"><i class="fas fa-chart-line"></i> Daily Tracking</a></li>
+            <li><a href="#"><i class="fas fa-book-open"></i> Self-Help</a></li>
+        </ul>
+        <div class="logout-link">
+            <a href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+    <div class="main-content">
+        <h1>Welcome, {{ user.name }}!</h1>
+        <p class="subtitle">Your sanctuary for mental wellness and personal growth.</p>
+        
+        <div class="card-container">
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://storage.googleapis.com/assistly/static/card-chatbot.jpg');"></div>
+                <div class="card-content">
+                    <h3>AI Therapist Chatbot</h3>
+                    <p>Converse with our AI chatbot for support and self-reflection, anytime you need.</p>
+                    <a href="{{ url_for('features.chatbot') }}">Start Chatting</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://storage.googleapis.com/assistly/static/card-emotion.jpg');"></div>
+                <div class="card-content">
+                    <h3>Emotion & Stress Detection</h3>
+                    <p>Understand your emotional patterns and stress triggers with our analysis tools.</p>
+                    <a href="#">Analyze Now</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://storage.googleapis.com/assistly/static/card-relief.jpg');"></div>
+                <div class="card-content">
+                    <h3>Stress Relief Tools</h3>
+                    <p>Unwind with our curated collection of stress-relief games and music therapy.</p>
+                    <a href="#">Find Relief</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://storage.googleapis.com/assistly/static/card-progress.jpg');"></div>
+                <div class="card-content">
+                    <h3>Track Your Progress</h3>
+                    <p>Log your daily mood and track your mental wellness journey over time.</p>
+                    <a href="#">View Progress</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://storage.googleapis.com/assistly/static/card-resources.jpg');"></div>
+                <div class="card-content">
+                    <h3>Self-Help Resources</h3>
+                    <p>Access a rich library of articles, guided meditations, and learning modules.</p>
+                    <a href="#">Learn More</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://storage.googleapis.com/assistly/static/card-support.jpg');"></div>
+                <div class="card-content">
+                    <h3>Professional Support</h3>
+                    <p>Connect with qualified mental health professionals for expert guidance.</p>
+                    <a href="#">Get Help</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

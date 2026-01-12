@@ -1,0 +1,102 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "How are you",
+        "Is anyone there?",
+        "Good day"
+      ],
+      "responses": [
+        "Hello! It's good to see you. How are you feeling today?",
+        "Hi there. I'm here for you. What's on your mind?",
+        "Greetings. I'm ready to listen. Let's talk."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you later", "Goodbye", "I am leaving"],
+      "responses": [
+        "Goodbye. Remember to be kind to yourself.",
+        "Take care. I'll be here if you need to talk again.",
+        "Farewell. I hope our chat was helpful."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["Thanks", "Thank you", "That's helpful", "Thanks for the help"],
+      "responses": ["You're most welcome. I'm here to help.", "I'm glad I could assist. Remember, it's okay to ask for help.", "Anytime. Your well-being is my priority."]
+    },
+    {
+      "tag": "about",
+      "patterns": ["Who are you?", "What are you?", "Tell me about yourself"],
+      "responses": ["I am M-CARE, your personal AI companion for mental wellness. I'm here to listen without judgment and help you explore your thoughts and feelings."]
+    },
+    {
+      "tag": "feeling_sad",
+      "patterns": [
+        "I am feeling sad",
+        "I feel so down",
+        "I'm depressed",
+        "I feel unhappy",
+        "I'm having a tough day"
+      ],
+      "responses": [
+        "I'm sorry to hear that you're feeling this way. It's okay to feel sad. Can you tell me more about what's happening?",
+        "It sounds like things are really difficult right now. I'm here to listen. Don't hesitate to share what you're going through.",
+        "Thank you for sharing that with me. Remember that your feelings are valid. Let's talk it through."
+      ]
+    },
+    {
+      "tag": "feeling_anxious",
+      "patterns": [
+        "I feel anxious",
+        "I'm so worried",
+        "I am feeling stressed",
+        "I can't stop worrying",
+        "My anxiety is high"
+      ],
+      "responses": [
+        "Anxiety can be really overwhelming. Let's try to focus on this moment. Can you describe what your anxiety feels like?",
+        "It sounds like you're carrying a heavy burden. Let's try a simple grounding exercise. Can you name three things you see around you right now?",
+        "Worrying is a natural response to uncertainty. Let's explore these worries together. What is the primary thing on your mind?"
+      ]
+    },
+    {
+      "tag": "feeling_happy",
+      "patterns": [
+        "I'm feeling great today",
+        "I'm happy",
+        "Today was a good day",
+        "I feel so good"
+      ],
+      "responses": [
+        "That's wonderful to hear! What's making you feel so good today?",
+        "I'm so glad you're having a positive day. Let's cherish this feeling. What's the best thing that happened?",
+        "That's fantastic! It's important to acknowledge and celebrate these moments of happiness."
+      ]
+    },
+    {
+        "tag": "default",
+        "patterns": [
+            "What can you do?",
+            "How can you help me?"
+        ],
+        "responses": [
+            "I am here to be a supportive listener. You can talk to me about anything on your mind, whether it's something you're struggling with or a positive experience you want to share. How can I support you right now?",
+            "You can talk to me about your feelings, stresses, or any challenges you're facing. I can provide a safe space to explore your thoughts. What would be most helpful for you to talk about today?",
+            "My purpose is to support your mental well-being. Feel free to share what you're going through, and I'll do my best to listen and help you reflect. What's on your mind?"
+        ]
+    },
+    {
+      "tag": "emotion_detection",
+      "patterns": [
+        "Detect my emotion",
+        "Can you tell how I'm feeling?",
+        "Analyze my face",
+        "Read my facial expression"
+      ]
+      

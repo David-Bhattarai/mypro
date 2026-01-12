@@ -1,0 +1,9 @@
+
+Flask
+numpy
+nltk
+tensorflow
+keras
+fer
+opencv-python
+Pillow

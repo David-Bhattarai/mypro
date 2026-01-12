@@ -1,0 +1,237 @@
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- CSS Variables --- */
+:root {
+    --primary-color: #0056b3; /* Professional Blue */
+    --primary-color-light: #007bff;
+    --background-color: #f8f9fa; /* Light Gray */
+    --card-background-color: #ffffff;
+    --text-color: #343a40; /* Dark Gray */
+    --sidebar-bg: #1e293b; /* Dark Slate */
+    --sidebar-text: #e2e8f0;
+    --sidebar-active: #007bff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --font-family: 'Poppins', sans-serif;
+}
+
+/* --- Base Styles --- */
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+/* --- Authentication Pages (Login/Signup) --- */
+.auth-body {
+    background-image: url('https://storage.googleapis.com/assistly/static/bg-professional.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+}
+
+.auth-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    width: 380px;
+    text-align: center;
+    color: white;
+    animation: fadeIn 1s ease-in-out;
+    position: relative;
+}
+
+.nepal-flag {
+    width: 40px;
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    opacity: 0.8;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.form-container h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-group i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #eee;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 15px 15px 15px 50px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 1rem;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.form-container input::placeholder { color: #ddd; }
+
+.form-container input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    background: var(--primary-color-light);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.form-container a { color: #eee; text-decoration: none; transition: color 0.3s; }
+.form-container a:hover { color: var(--primary-color-light); text-decoration: underline; }
+
+/* --- Dashboard & Main Layout --- */
+.dashboard-body { display: flex; height: 100vh; }
+
+.sidebar {
+    width: 260px;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 { font-weight: 700; text-align: center; color: var(--sidebar-text); margin-bottom: 40px; font-size: 2rem; }
+.sidebar ul { list-style-type: none; padding: 0; margin: 0; flex-grow: 1; }
+.sidebar ul li a {
+    display: flex; align-items: center; gap: 15px; color: var(--sidebar-text);
+    padding: 15px 20px; text-decoration: none; border-radius: 8px;
+    margin-bottom: 10px; transition: background 0.3s, color 0.3s;
+}
+
+.sidebar ul li a:hover, .sidebar ul li a.active { background: var(--sidebar-active); color: #fff; }
+.sidebar .logout-link { margin-top: auto; }
+.sidebar .logout-link a { background-color: #c82333; text-align: center; justify-content: center; }
+.sidebar .logout-link a:hover { background-color: #a31d2a; }
+
+.main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+.main-content h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; }
+.main-content p.subtitle { font-size: 1.1rem; color: #6c757d; margin-bottom: 30px; }
+
+.card-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+
+.card {
+    background: var(--card-background-color);
+    border-radius: 15px;
+    box-shadow: 0 10px 20px var(--shadow-color);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.4s ease-in-out;
+}
+
+.card:hover .card-image { transform: scale(1.05); }
+
+.card-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+.card-content h3 { margin-top: 0; font-size: 1.6rem; font-weight: 600; }
+.card-content p { font-size: 1rem; color: #666; flex-grow: 1; margin-bottom: 20px; }
+.card-content a {
+    display: inline-block; padding: 12px 22px; background: var(--primary-color);
+    color: white; text-decoration: none; border-radius: 8px; text-align: center;
+    transition: background 0.3s; font-weight: 500;
+}
+.card-content a:hover { background: var(--primary-color-light); }
+
+/* --- Chatbot Page --- */
+.chat-container {
+    display: flex; flex-direction: column; height: calc(100vh - 160px);
+    background: var(--card-background-color); border-radius: 15px;
+    box-shadow: 0 10px 20px var(--shadow-color); overflow: hidden;
+}
+
+.chat-header {
+    padding: 20px; background: var(--primary-color-light); color: white;
+    text-align: center; font-size: 1.5rem; font-weight: 600;
+}
+
+.chat-box {
+    flex-grow: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px;
+}
+
+.chat-message {
+    padding: 15px 20px; border-radius: 20px; max-width: 70%; line-height: 1.6;
+}
+
+.user-message { background-color: var(--primary-color); color: white; border-bottom-right-radius: 5px; align-self: flex-end; }
+.bot-message { background-color: #e9ecef; color: var(--text-color); border-bottom-left-radius: 5px; align-self: flex-start; }
+
+.chat-input {
+    display: flex; padding: 20px; background-color: #f1f1f1;
+}
+
+.chat-input input {
+    flex-grow: 1; border: none; padding: 15px; border-radius: 10px;
+    font-size: 1rem; outline-color: var(--primary-color-light);
+}
+
+.chat-input button {
+    border: none; background: var(--primary-color); color: white;
+    padding: 0 25px; border-radius: 10px; margin-left: 10px; cursor: pointer;
+    font-size: 1.2rem; transition: background 0.3s;
+}
+
+.chat-input button:hover { background: var(--primary-color-light); }

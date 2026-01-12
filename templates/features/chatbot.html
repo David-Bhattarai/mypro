@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - M-CARE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="sidebar">
+        <h2>M-CARE</h2>
+        <ul>
+            <li><a href="{{ url_for('auth.dashboard') }}"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li><a href="{{ url_for('features.profile') }}"><i class="fas fa-user-circle"></i> User Profile</a></li>
+            <li><a href="{{ url_for('features.chatbot') }}" class="active"><i class="fas fa-robot"></i> AI Chatbot</a></li>
+            <li><a href="#"><i class="fas fa-smile-beam"></i> Emotion Detection</a></li>
+            <li><a href="#"><i class="fas fa-heartbeat"></i> Stress Monitoring</a></li>
+            <li><a href="#"><i class="fas fa-gamepad"></i> Relief Games</a></li>
+            <li><a href="#"><i class="fas fa-music"></i> Music Therapy</a></li>
+            <li><a href="#"><i class="fas fa-user-md"></i> Consultation</a></li>
+            <li><a href="#"><i class="fas fa-chart-line"></i> Daily Tracking</a></li>
+            <li><a href="#"><i class="fas fa-book-open"></i> Self-Help</a></li>
+        </ul>
+        <div class="logout-link">
+            <a href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+    <div class="main-content">
+        <h1>AI Therapist Chatbot</h1>
+        <p class="subtitle">Your private and supportive space to talk.</p>
+        
+        <div class="chat-container">
+            <div class="chat-header">
+                M-CARE AI Assistant
+            </div>
+            <div class="chat-box" id="chat-box">
+                <!-- Chat messages will be dynamically inserted here -->
+                <div class="chat-message bot-message">
+                    Hello! How are you feeling today? I'm here to listen.
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="user-input" placeholder="Type your message here...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const userInput = document.getElementById('user-input');
+            const message = userInput.value.trim();
+
+            if (message) {
+                const chatBox = document.getElementById('chat-box');
+
+                // Display user message
+                let userMessage = document.createElement('div');
+                userMessage.className = 'chat-message user-message';
+                userMessage.textContent = message;
+                chatBox.appendChild(userMessage);
+
+                // Clear input field
+                userInput.value = '';
+
+                // Scroll to the bottom
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                // Send message to the backend and get a response
+                fetch("{{ url_for('features.chatbot') }}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    let botMessage = document.createElement('div');
+                    botMessage.className = 'chat-message bot-message';
+                    botMessage.textContent = data.reply;
+                    chatBox.appendChild(botMessage);
+
+                    // Scroll to the bottom
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                });
+            }
+        }
+        document.getElementById('user-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
